@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DTITR-AV: Immutable Audit Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333; margin: 20px; }
+        h1 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background-color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; word-break: break-all; }
+        th { background-color: #007bff; color: white; }
+        tr:hover { background-color: #f1f1f1; }
+        .alert { background-color: #ffcccc; color: #cc0000; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Decentralized Trust & Intelligent Threat Response (DTITR-AV)</h1>
+    <h2>ML-Detected Security Events (Immutable Log)</h2>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Time (Local)</th>
+                <th>Vehicle ID</th>
+                <th>Event Type</th>
+                <th>Anomaly Score</th>
+                <th>Data Hash (Evidence)</th>
+                <th>Blockchain TX ID</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in audit_log %}
+            <tr class="{% if record.anomaly_score < -0.05 %}alert{% endif %}">
+                <td>{{ record.timestamp | timestamp_to_local }}</td>
+                <td>{{ record.vehicle_id }}</td>
+                <td>{{ record.event_type }}</td>
+                <td>{{ record.anomaly_score | round(4) }}</td>
+                <td>{{ record.data_hash[:15] }}...</td>
+                <td>{{ record.tx_id }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
